@@ -23,7 +23,6 @@
 #include "lib/matmul_intf.h"
 #include "../common.h"
 
-#include "matmul_all_reduce_base.h"
 #include "matmul_all_reduce_reduce_sum.h"
 #include "matmul_all_reduce_dynamic_quant_pertile.h"
 #include "matmul_all_reduce_dynamic_quant_pertile_utils.h"
@@ -126,7 +125,7 @@ __aicore__ inline void MatmulAllReduceQuantPertileCommFp8<XType, WType, YType, M
     OOMInit(context);
     hccl_.InitV2(GetHcclContext<0>(), tilingData);
     hccl_.SetCcTilingV2(offsetof(Mc2Tiling::QuantMatmulAllReduceTilingDataA5, mc2CcTiling));
-    hccl_.SetCcTilingV2(offsetof(Mc2Tiling::QuantMatmulAllReduceTilingDataA5, mc2CcTilingCommQuant));
+    hccl_.SetCcTilingV2(offsetof(Mc2Tiling::QuantMatmulAllReduceTilingDataA5, mc2CcTilingComm));
     tilingData_ = tilingData;
     rankNum_ = tilingData_->param.rankDim;
     tPipe_ = tPipe;
